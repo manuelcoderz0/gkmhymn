@@ -16,8 +16,6 @@ class Details extends Component {
     }
 
     public function save($theme) {
-        info('theme', [$theme]);
-
         Pref::where('key', 'theme')->update([
             'value' => $theme,
         ]);

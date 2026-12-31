@@ -5,6 +5,8 @@ namespace App\Livewire;
 use App\Models\Hymn;
 use App\Models\Pref;
 use Livewire\Component;
+use Native\Mobile\Facades\Browser;
+use Native\Mobile\Facades\Share;
 
 class Home extends Component {
 
@@ -15,7 +17,7 @@ class Home extends Component {
     }
 
     public function save($theme) {
-        info('theme', [$theme]);
+        //info('theme', [$theme]);
 
         Pref::where('key', 'theme')->update([
             'value' => $theme,
@@ -33,6 +35,14 @@ class Home extends Component {
             route('hymn', ['hymn' => $hymn_id]),
             navigate: true
         );
+    }
+
+    public function share() {
+        Share::url('Sing His Praises!', 'Discover inspiring hymns and draw closer to God. Share the joy of worship! ', 'https://gkmontherock.org');
+    }
+
+    public function visit() {
+        Browser::open('https://gkmontherock.org');
     }
 
     public function render() {

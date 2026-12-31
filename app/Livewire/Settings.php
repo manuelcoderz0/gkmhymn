@@ -11,7 +11,8 @@ class Settings extends Component {
 
     public function mount() {
         $this->form = [
-            'font'  => setting('font'),
+            'font'   => setting('font'),
+            'weight' => setting('weight'),
         ];
     }
 

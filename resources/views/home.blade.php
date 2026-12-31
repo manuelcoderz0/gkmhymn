@@ -4,19 +4,6 @@
             <div class="relative pb-5 flex items-center justify-between z-1">
                 <div class="flex items-center gap-2">
                     <button class="flex items-center gap-2 cursor-pointer">
-                        <div class="size-9 relative flex items-center justify-center border border-white/50 rounded-md bg-white/10">
-                            <svg class="size-5.5 stroke-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-menu-2">
-                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                                <path d="M4 6l16 0" />
-                                <path d="M4 12l16 0" />
-                                <path d="M4 18l16 0" />
-                            </svg>
-                        </div>
-                    </button>
-                </div>
-
-                <div class="flex items-center gap-2">
-                    <button class="flex items-center gap-2 cursor-pointer">
                         <label wire:ignore class="swap swap-rotate size-9 relative place-items-center border border-white/50 rounded-md bg-white/10">
                             <!-- this hidden checkbox controls the state -->
                             <input type="checkbox" x-on:change="@this.$js.theme" class="theme-controller" />
@@ -35,6 +22,21 @@
                             </svg>
                         </label>
                     </button>
+                
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button onclick="about.show()" class="flex items-center gap-2 cursor-pointer">
+                        <div class="size-9 relative flex items-center justify-center border border-white/50 rounded-md bg-white/10">
+                            <svg class="size-5.5 stroke-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-info-circle">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" />
+                                <path d="M12 9h.01" />
+                                <path d="M11 12h1v4h1" />
+                            </svg>
+                        </div>
+                    </button>
+
                     <a href="{{ route('pref') }}" wire:navigate.hover class="flex items-center gap-2 cursor-pointer">
                         <div class="size-9 relative flex items-center justify-center border border-white/50 rounded-md bg-white/10">
                             <svg class="size-5.5 stroke-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -99,6 +101,44 @@
             </div>
         </div>
     </section>
+
+
+
+    <dialog id="about" class="modal">
+        <div class="modal-box bg-white dark:bg-[#343434] rounded-lg">
+            <div class="text-center">
+                <img class="img-fluid icon d-block mx-auto" src="{{ asset('assets/images/gkm.png') }}" alt="hymn">
+                <h3 class="text-lg font-bold">Universal Songs of Praise</h3>
+                <div>
+                    <button wire:click="visit" class="btn btn-circle">
+                        <svg stroke-width="2.5" class="size-[1.2em] stroke-current" aria-label="Website" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-world">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                            <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" />
+                            <path d="M3.6 9h16.8" />
+                            <path d="M3.6 15h16.8" />
+                            <path d="M11.5 3a17 17 0 0 0 0 18" />
+                            <path d="M12.5 3a17 17 0 0 1 0 18" />
+                        </svg>
+                    </button>
+
+                    <button wire:click="share" class="btn btn-circle">
+                        <svg stroke-width="2.5" class="size-[1.2em] stroke-current" aria-label="Like" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-share">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                            <path d="M3 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />
+                            <path d="M15 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />
+                            <path d="M15 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />
+                            <path d="M8.7 10.7l6.6 -3.4" />
+                            <path d="M8.7 13.3l6.6 3.4" />
+                        </svg>
+                    </button>
+                </div>
+                <p class="py-4">Press or click outside to close</p>
+            </div>
+        </div>
+        <form method="dialog" class="modal-backdrop">
+            <button>close</button>
+        </form>
+    </dialog>
 </main>
 
 

@@ -76,6 +76,25 @@
                         </div>
                     </div>
                 </fieldset>
+
+                <fieldset class="fieldset mt-2">
+                    <legend class="fieldset-legend text-[14px]">
+                        Font Weight</span>
+                    </legend>
+                    <div class="w-full">
+                        <input wire:model.live="form.weight" wire:change="save" type="range" min="400" max="600" class="range range-xs w-full" step="100" />
+                        <div class="flex justify-between px-2.5 mt-2 text-xs">
+                            <span>|</span>
+                            <span>|</span>
+                            <span>|</span>
+                        </div>
+                        <div class="flex justify-between px-2.5 mt-2 text-xs">
+                            <span>Normal</span>
+                            <span>Medium</span>
+                            <span>Bold</span>
+                        </div>
+                    </div>
+                </fieldset>
             </form>
         </div>
     </section>

@@ -6,6 +6,7 @@ use function Livewire\wrap;
 use function Livewire\store;
 use function Livewire\invade;
 use Livewire\Features\SupportAttributes\AttributeLevel;
+use Livewire\Drawer\Utils;
 use Livewire\ComponentHook;
 use Livewire\Exceptions\EventHandlerDoesNotExist;
 use Livewire\Features\SupportAuthorization\BaseAuthorize;
@@ -17,6 +18,12 @@ class SupportEvents extends ComponentHook
         if ($method === '__dispatch') {
             [$name, $params] = $params;
 
+            if (! is_array($params) || ! Utils::hasUnambiguousParameterKeys($params)) {
+                if (config('app.debug')) throw new \InvalidArgumentException('Invalid Livewire event parameters: expected a list or named parameters.');
+
+                abort(404);
+            }
+
             $names = static::getListenerEventNames($this->component);
 
             if (! in_array($name, $names)) {
@@ -24,6 +31,13 @@ class SupportEvents extends ComponentHook
             }
 
             $method = static::getListenerMethodName($this->component, $name);
+
+            // Listeners resolve to a method defined on the component itself
+            // (or a magic action like "$refresh"), matching the way regular
+            // actions are resolved...
+            if (! str_starts_with($method, '$') && ! in_array($method, Utils::getPublicMethodsDefinedBySubClass($this->component))) {
+                throw new EventHandlerDoesNotExist($name);
+            }
 
             // Run any authorization checks on the listener method since
             // its normal "call" hook doesn't get run when the method
