@@ -28,12 +28,12 @@
     "src": "_fonts-scZngnlz.css"
   },
   "resources/js/app.js": {
-    "file": "assets/app-LaQRQlxr.js",
+    "file": "assets/app-CUdjdujq.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
     "css": [
-      "assets/app-DvFNQlNY.css"
+      "assets/app-DLjDIl-X.css"
     ]
   }
 }

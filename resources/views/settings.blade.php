@@ -13,7 +13,7 @@
                             </svg>
                         </div>
                     </a>
-                    <span class="text-[#1f1f1f]/90 dark:text-white font-semibold">
+                    <span style="font-size: {{ setting('font') }}px; font-weight: {{ setting('weight') }}" class="text-[#1f1f1f]/90 dark:text-white">
                         {{ str_limit($title, 20) }}
                     </span>
                 </div>

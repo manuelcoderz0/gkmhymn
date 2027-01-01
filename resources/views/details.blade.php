@@ -13,26 +13,33 @@
                             </svg>
                         </div>
                     </a>
-                    <span class="text-[#1f1f1f]/90 dark:text-white font-semibold">
-                        {{ str_limit($title, 20) }}
+                    <span style="font-size: {{ setting('font') }}px; font-weight: {{ setting('weight') }}" class="text-[#1f1f1f]/90 dark:text-white line-clamp-1 mr-4">
+                        {{ $title }}
                     </span>
                 </div>
 
                 <div class="flex items-center gap-2">
-                    <button wire:click="favorite" class="flex items-center gap-2 cursor-pointer">
+                    <button wire:click="favorite" type="button" class="flex items-center cursor-pointer">
                         <div class="size-9 relative flex items-center justify-center border border-[#e9e9e9] dark:border-white/30 rounded-md bg-white/10 dark:bg-white/5">
-                            <svg class="size-5.5 stroke-[#1f1f1f] dark:stroke-white {{ $hymn->fav ? 'fill-[#ffb400] stroke-[#ffb400]!' : 'fill-none' }}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                            <svg class="size-5.5 stroke-[#1f1f1f] dark:stroke-white fill-none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873l-6.158 -3.245" />
                             </svg>
+
+                            @if ($hymn->fav)
+                                <span class="absolute -top-0.75 -right-0.75 size-2 rounded-full bg-[#ffb400] ring-1 ring-white dark:ring-[#242424]"></span>
+                            @endif
                         </div>
                     </button>
-                    <button wire:click="bookmark" class="flex items-center gap-2 cursor-pointer">
+                    <button wire:click="bookmark" type="button" class="flex items-center cursor-pointer">
                         <div class="size-9 relative flex items-center justify-center border border-[#e9e9e9] dark:border-white/30 rounded-md bg-white/10 dark:bg-white/5">
-                            <svg class="size-5.5 stroke-[#1f1f1f] dark:stroke-white {{ $hymn->sav ? 'fill-[#ffb400] stroke-[#ffb400]!' : 'fill-none' }}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-bookmark">
+                            <svg class="size-5.5 stroke-[#1f1f1f] dark:stroke-white fill-none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                                 <path stroke="none" d="M0 0h24v24H0z" fill="none" />
                                 <path d="M18 7v14l-6 -4l-6 4v-14a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4" />
                             </svg>
+
+                            @if ($hymn->sav)
+                                <span class="absolute -top-0.75 -right-0.75 size-2 rounded-full bg-[#ffb400] ring-1 ring-white dark:ring-[#242424]"></span>
+                            @endif
                         </div>
                     </button>
                 </div>

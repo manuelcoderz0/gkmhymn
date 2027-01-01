@@ -90,7 +90,7 @@
             <div class="mt-6 bg-white dark:bg-[#343434] rounded-lg py-7 px-3.5 flex flex-col gap-4">
                 @forelse($hymns as $hymn)
                     <a href="{{ route('hymn', ['hymn' => $hymn->id]) }}" wire:navigate class="flex w-full min-w-0 px-4 py-3 bg-[#f5f5f5] dark:bg-[#1f1f1f] rounded-md">
-                        <span class="min-w-0 truncate text-[#1f1f1f]/90 dark:text-white font-semibold">{{ $hymn->title }}</span>
+                        <span style="font-size: {{ setting('font') }}px; font-weight: {{ setting('weight') }}" class="min-w-0 truncate text-[#1f1f1f]/90 dark:text-white">{{ $hymn->title }}</span>
                     </a>
                 @empty
                     <div class="place-items-center mt-3">
@@ -132,7 +132,7 @@
                         </svg>
                     </button>
                 </div>
-                <p class="py-4">Press or click outside to close</p>
+                <p class="py-4">Click outside this modal to close</p>
             </div>
         </div>
         <form method="dialog" class="modal-backdrop">
