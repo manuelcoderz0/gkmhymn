@@ -17,8 +17,7 @@ class AppServiceProvider extends ServiceProvider
     /**
      * Bootstrap any application services.
      */
-    public function boot(): void
-    {
+    public function boot(): void {
         $source = base_path('custom.sqlite');
         $fallback = public_path('custom.sqlite');
         $destination = database_path('custom.sqlite');

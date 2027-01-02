@@ -93,9 +93,9 @@
                         <span style="font-size: {{ setting('font') }}px; font-weight: {{ setting('weight') }}" class="min-w-0 truncate text-[#1f1f1f]/90 dark:text-white">{{ $hymn->title }}</span>
                     </a>
                 @empty
-                    <div class="place-items-center mt-3">
-                        <img class="img-fluid icon" src="{{ asset('assets/images/empty-bell.svg') }}" alt="alert">
-                        <p class="mt-1 fs-6">No hymns found.</p>
+                    <div class="h-full flex flex-col items-center justify-center text-center py-15">
+                        <img class="icon" src="{{ asset('assets/images/empty-bell.svg') }}" alt="alert">
+                        <p class="mt-1">No hymns found.</p>
                     </div>
                 @endforelse
             </div>
