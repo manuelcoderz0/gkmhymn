@@ -38,7 +38,7 @@ class Home extends Component {
     }
 
     public function share() {
-        Share::url('Sing His Praises!', 'Discover inspiring hymns and draw closer to God. Share the joy of worship! ', 'https://gkmontherock.org');
+        Share::url('Sing His Praises!', 'Discover inspiring hymns and draw closer to God. Share the joy of worship! ', 'https://onelink.to/kqkhup');
     }
 
     public function visit() {

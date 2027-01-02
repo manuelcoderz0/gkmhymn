@@ -108,7 +108,8 @@
     <dialog id="about" class="modal">
         <div class="modal-box bg-white dark:bg-[#343434] rounded-lg">
             <div class="text-center">
-                <img class="img-fluid icon d-block mx-auto" src="{{ asset('assets/images/gkm.png') }}" alt="hymn">
+                <img class="img-fluid icon d-block mx-auto dark:hidden block size-45" src="{{ asset('assets/images/qr-light.png') }}">
+                <img class="img-fluid icon d-block mx-auto hidden dark:block size-45" src="{{ asset('assets/images/qr-dark.png') }}">
                 <h3 class="text-lg font-bold">Universal Songs of Praise</h3>
                 <div>
                     <button wire:click="visit" class="btn btn-circle">
