@@ -1,5 +1,5 @@
 <main>
-    <header class="bg-white dark:bg-[#343434] z-2 sticky top-0 pt-10">
+    <header class="bg-white dark:bg-[#343434] z-2 sticky top-0 pt-[max(2.5rem,calc(var(--inset-top,0px)+1rem))]">
         <div class="px-4.5">
             <div class="relative pb-5 flex items-center justify-between z-1">
                 <div class="flex items-center gap-2">
