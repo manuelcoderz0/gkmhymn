@@ -2,7 +2,7 @@
     "$schema": "https://www.schemastore.org/package.json",
     "private": true,
     "type": "module",
-    
+
     "scripts": {
         "build": "vite build",
         "dev": "vite"
@@ -17,5 +17,8 @@
     },
     "optionalDependencies": {
         "@laravel/multiplex": "^0.4.1"
+    },
+    "overrides": {
+        "typescript": "5.9.3"
     }
 }
