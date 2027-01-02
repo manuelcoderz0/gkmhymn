@@ -9,8 +9,8 @@
         @vite(['resources/js/app.js'])
 
     </head>
-    <body class="nativephp-safe-area">
-        <div class="fixed inset-0 overflow-y-auto scrollbar-none bg-[#f5f5f5] dark:bg-[#1f1f1f]">
+    <body class="min-h-dvh bg-[#f5f5f5] dark:bg-[#1f1f1f]">
+        <div class="pb-[var(--inset-bottom)] overflow-x-clip">
             {{ $slot }}
         </div>
     </body>
