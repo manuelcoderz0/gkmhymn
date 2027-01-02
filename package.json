@@ -17,8 +17,5 @@
     },
     "optionalDependencies": {
         "@laravel/multiplex": "^0.4.1"
-    },
-    "overrides": {
-        "typescript": "5.9.3"
     }
 }
